@@ -9,9 +9,17 @@ Welcome to the jsGitDb wiki!
 ### Add relationship
 ```Javascript
 jsGitDb
-  .node('Person', {name: 'Peter'})
-  .knows('Friend', {date: '10.10.2015'})
-  .node('Person', {name: 'John'})
+  .node({ //new
+    labels: ['Person'],
+    props: {name: 'Peter'}
+  })
+  .know({
+    labels: ['Friend'],
+    props: {date: '10.10.2015'}
+  })
+  .node({
+    id: '324kfd34' //exist
+  })
   .add()
   .then(function(err, result){
     console.info(result); // {from: '3433fdd43', to: '324kfd34', relationship: '434de232'}
@@ -22,7 +30,7 @@ jsGitDb
 jsGitDb
   .node('Person', "3433fdd43")
   .knows('Friend')
-  .findAll()
+  .findAll(false) //only id
   .then(function(err, result){
     console.info(result); // ['324kfd34']
   });
