@@ -22,15 +22,16 @@ jsGitDb
   })
   .add()
   .then(function(err, result){
-    console.info(result); // {from: '3433fdd43', to: '324kfd34', relationship: '434de232'}
+    console.info(result);
+    // {from: '3433fdd43', to: '324kfd34', relationship: '434de232'}
   });
 ```
 ### Get all frends on node
 ```Javascript
 jsGitDb
-  .node('Person', "3433fdd43")
-  .knows('Friend')
-  .findAll(false) //only id
+  .node({id: "3433fdd43"})
+  .know('Friend')
+  .findAll() //only id, if true then all elements with props
   .then(function(err, result){
     console.info(result); // ['324kfd34']
   });
